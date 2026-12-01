@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קרב החנוכיות – אגף דיגיטל</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --bg: #050a1f;
+  --bg2: #0d1942;
+  --card: rgba(20, 36, 92, 0.72);
+  --glass: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 210, 74, 0.28);
+  --gold: #ffd24a;
+  --gold-dark: #e09f00;
+  --mut: #a8b8e8;
+  --ok: #2ee59d;
+  --r: #ff3b5c;
+  --b: #2b8cff;
+  --y: #ffbe0b;
+  --g: #10b981;
+  --team-r: #ff6b2b;
+  --team-l: #2b8cff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: 'Heebo', 'Segoe UI', Arial, sans-serif; }
+
+body {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(43, 140, 255, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 82% 85%, rgba(139, 92, 246, 0.26) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, #0b163d 0%, var(--bg) 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px;
+  background: rgba(5, 10, 31, 0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  z-index: 5;
+}
+.title-wrap { display: flex; align-items: center; gap: 12px; }
+h1 {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 36px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff5cc 0%, var(--gold) 50%, #ff9f1c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(255, 210, 74, 0.35));
+}
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(46, 229, 157, 0.14);
+  border: 1px solid rgba(46, 229, 157, 0.45);
+  color: var(--ok);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.badge-live.off {
+  background: rgba(255, 190, 11, 0.14);
+  border-color: rgba(255, 190, 11, 0.4);
+  color: var(--y);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { opacity: 0.3; transform: scale(0.8); } }
+
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 700;
+  background: var(--card);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  transition: all 0.18s ease;
+}
+button:hover { transform: translateY(-2px); background: rgba(43, 82, 189, 0.85); border-color: var(--gold); }
+button:active { transform: translateY(0); }
+button.gold {
+  background: linear-gradient(135deg, #ffe58f 0%, var(--gold) 50%, #f59e0b 100%);
+  color: #241500;
+  border: none;
+  box-shadow: 0 4px 18px rgba(255, 210, 74, 0.35);
+}
+button.gold:hover { filter: brightness(1.07); }
+button.sec { background: rgba(255, 255, 255, 0.06); }
+
+#clock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+#tm {
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.4ch;
+  text-align: center;
+  direction: ltr;
+}
+#tm.warn, .cdn.hot { color: #ff5c77; animation: pl 0.6s infinite; }
+@keyframes pl { 50% { opacity: 0.35; } }
+
+/* Main Layout */
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 20px;
+  padding: 12px 22px 16px;
+}
+
+/* Menorahs Section */
+#mw {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 26px;
+  padding: 14px 18px;
+  backdrop-filter: blur(10px);
+  min-height: 0;
+}
+.top-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.order-note {
+  font-size: 13px;
+  color: var(--mut);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.active-buffs { display: flex; gap: 8px; flex-wrap: wrap; }
+.buff-pill {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9f1c, #ff3b5c);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 159, 28, 0.5);
+  animation: pulse 1.6s infinite;
+}
+
+#pair {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  margin: 8px 0;
+}
+.mn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 10px 10px;
+  border-radius: 22px;
+  background: rgba(8, 16, 48, 0.65);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.35s ease;
+  position: relative;
+}
+.mn.R { border-color: rgba(255, 107, 43, 0.45); }
+.mn.L { border-color: rgba(43, 140, 255, 0.45); }
+.mn.turn {
+  transform: translateY(-3px);
+  background: rgba(24, 42, 108, 0.82);
+}
+.mn.R.turn { border-color: var(--team-r); box-shadow: 0 0 32px rgba(255, 107, 43, 0.35); }
+.mn.L.turn { border-color: var(--team-l); box-shadow: 0 0 32px rgba(43, 140, 255, 0.35); }
+
+.mn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 8px;
+}
+.mn h3 { margin: 0; font-size: clamp(17px, 1.9vw, 28px); font-weight: 900; }
+.score-pill {
+  background: rgba(255, 210, 74, 0.16);
+  border: 1px solid rgba(255, 210, 74, 0.4);
+  color: var(--gold);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: clamp(14px, 1.4vw, 20px);
+}
+
+/* Candles row: LTR so Left-to-Right lighting order is visual! */
+.mr {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(5px, 0.9vw, 14px);
+  padding-top: clamp(36px, 6.5vh, 72px);
+  direction: ltr;
+  width: 100%;
+}
+.cw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  max-width: 44px;
+}
+.cn {
+  width: clamp(16px, 2.1vw, 32px);
+  height: clamp(82px, 19vh, 195px);
+  border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(90deg, #6488d8, #dbeafe 48%, #4f73c4);
+  position: relative;
+  cursor: pointer;
+  opacity: 0.42;
+  transition: all 0.4s ease;
+}
+.cn.sh {
+  height: clamp(114px, 26vh, 255px);
+  background: linear-gradient(90deg, #d97706, #fef08a 50%, #b45309);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.cn.on {
+  opacity: 1;
+  box-shadow: 0 0 28px rgba(255, 190, 46, 0.75);
+}
+.cn.next-target {
+  outline: 2px dashed rgba(255, 210, 74, 0.65);
+  outline-offset: 3px;
+  opacity: 0.68;
+}
+.cn::before {
+  content: "";
+  position: absolute;
+  bottom: 102%;
+  left: 50%;
+  width: 78%;
+  height: 0;
+  transform: translateX(-50%) scale(0.2);
+  transform-origin: 50% 100%;
+  background: radial-gradient(ellipse at 50% 80%, #fff 0%, #ffe066 38%, #ff6b00 78%, transparent 100%);
+  border-radius: 50% 50% 50% 50% / 72% 72% 28% 28%;
+  transition: 0.4s;
+  opacity: 0;
+}
+.cn.on::before {
+  height: clamp(28px, 5.2vh, 56px);
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  animation: fl 0.42s infinite alternate;
+  filter: drop-shadow(0 0 12px #ff9e00);
+}
+@keyframes fl {
+  to { transform: translateX(-50%) scale(1.14, 0.9) rotate(4deg); }
+}
+.lb {
+  font-size: clamp(11px, 1vw, 15px);
+  font-weight: 800;
+  text-align: center;
+  color: var(--mut);
+  line-height: 1.1;
+}
+.cn.on + .lb { color: var(--gold); }
+.st {
+  width: 96%;
+  height: clamp(12px, 2vh, 20px);
+  background: linear-gradient(180deg, #ffe58f, #b47800);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+#tg { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* Dreidel Section (Right Column) */
+#ww {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 26px;
+  padding: 16px 20px;
+  backdrop-filter: blur(10px);
+  min-height: 0;
+}
+#turn {
+  font-size: clamp(18px, 2vw, 30px);
+  font-weight: 900;
+  padding: 8px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  user-select: none;
+  transition: 0.25s;
+}
+#turn.R { background: linear-gradient(135deg, #ff7b39, #d94e0f); box-shadow: 0 4px 20px rgba(255, 107, 43, 0.4); }
+#turn.L { background: linear-gradient(135deg, #3b9eff, #155ec2); box-shadow: 0 4px 20px rgba(43, 140, 255, 0.4); }
+
+/* 3D-Style Interactive Dreidel Stage */
+.dreidel-stage {
+  position: relative;
+  width: min(30vw, 360px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.dreidel-glow {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 210, 74, 0.26) 0%, transparent 70%);
+  filter: blur(14px);
+  transition: 0.4s;
+}
+.dreidel-stage.spinning .dreidel-glow {
+  background: radial-gradient(circle, rgba(43, 140, 255, 0.45) 0%, rgba(255, 210, 74, 0.35) 50%, transparent 75%);
+  transform: scale(1.25);
+}
+
+.dreidel-toy {
+  width: 78%;
+  height: 92%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.dreidel-stage.spinning .dreidel-toy {
+  animation: dreidelSpin 0.32s linear infinite;
+}
+@keyframes dreidelSpin {
+  0% { transform: rotateY(0deg) rotateZ(-4deg) scale(1.03); }
+  50% { transform: rotateY(180deg) rotateZ(4deg) scale(1.06); }
+  100% { transform: rotateY(360deg) rotateZ(-4deg) scale(1.03); }
+}
+
+.d-handle {
+  width: 22%;
+  height: 18%;
+  background: linear-gradient(90deg, #b47800, #ffe58f 50%, #9a6200);
+  border-radius: 8px 8px 2px 2px;
+  border: 2px solid #fff6cc;
+  box-shadow: 0 -4px 12px rgba(255, 210, 74, 0.4);
+}
+.d-cap {
+  width: 68%;
+  height: 7%;
+  background: linear-gradient(90deg, #c78600, #ffd24a 50%, #a86c00);
+  border-radius: 10px;
+  border: 2px solid #fff3b0;
+}
+.d-body {
+  width: 66%;
+  height: 52%;
+  background: linear-gradient(145deg, #1e3a8a 0%, #312e81 55%, #172554 100%);
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: inset 0 0 24px rgba(255, 210, 74, 0.25), 0 14px 30px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+  position: relative;
+}
+.d-letter {
+  font-size: clamp(44px, 5vw, 76px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 4px 18px rgba(255, 210, 74, 0.55);
+}
+.d-cat {
+  margin-top: 6px;
+  font-size: clamp(14px, 1.35vw, 20px);
+  font-weight: 800;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.d-tip {
+  width: 0;
+  height: 0;
+  border-left: 34px solid transparent;
+  border-right: 34px solid transparent;
+  border-top: 38px solid var(--gold-dark);
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
+}
+
+#spin {
+  font-size: clamp(18px, 2vw, 28px);
+  padding: 12px 34px;
+  border-radius: 999px;
+  width: 100%;
+  max-width: 340px;
+}
+
+/* Overlays & Modals */
+.ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 22, 0.88);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  z-index: 20;
+  padding: 16px;
+  animation: fi 0.25s ease;
+}
+.ov.hide { display: none; }
+@keyframes fi { from { opacity: 0; } }
+
+.box {
+  width: min(1240px, 96vw);
+  max-height: 94vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #132463 0%, #1e134d 100%);
+  border: 2px solid var(--gold);
+  border-radius: 28px;
+  padding: clamp(18px, 2.4vw, 32px);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  animation: pop 0.32s cubic-bezier(0.2, 1.35, 0.4, 1);
+}
+@keyframes pop { from { transform: scale(0.82); opacity: 0; } }
+
+.box h2 { margin: 0 0 10px; color: var(--gold); font-size: clamp(22px, 2.6vw, 40px); font-weight: 900; }
+.qr { display: flex; align-items: center; gap: 20px; justify-content: space-between; margin: 8px 0; }
+.q { font-size: clamp(24px, 3.2vw, 52px); font-weight: 800; line-height: 1.25; flex: 1; }
+.cdn { font-size: clamp(48px, 7vw, 110px); font-weight: 900; color: #56b4ff; line-height: 1; direction: ltr; min-width: 2.2ch; }
+
+.ans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.a {
+  min-height: 14vh;
+  font-size: clamp(20px, 2.4vw, 38px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: right;
+  border-radius: 18px;
+  border: none;
+  padding: 14px 20px;
+  color: #fff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+.a-main { display: flex; align-items: center; gap: 12px; z-index: 2; }
+.a i { font-style: normal; font-size: 1.2em; }
+.a b { background: rgba(0, 0, 0, 0.28); border-radius: 10px; padding: 2px 12px; }
+.a0 { background: var(--r); }
+.a1 { background: var(--b); }
+.a2 { background: var(--y); color: #241500; }
+.a3 { background: var(--g); }
+.a.right { outline: 6px solid #fff; transform: scale(1.03); box-shadow: 0 0 40px #fff; }
+.a.dim { opacity: 0.24; }
+
+.vote-count {
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.42);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 900;
+  white-space: nowrap;
+}
+.vote-bar-bg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.75);
+  transition: width 0.3s ease;
+  z-index: 2;
+}
+
+.live-votes-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 18px;
+  border-radius: 999px;
+  margin: 8px auto;
+  width: fit-content;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Duel / Battle Vote Bars on Host */
+.duel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 16px 0; }
+.duel-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.duel-card.R { border-color: var(--team-r); }
+.duel-card.L { border-color: var(--team-l); }
+.duel-votes { font-size: clamp(32px, 4vw, 56px); font-weight: 900; color: var(--gold); }
+
+.msg { font-size: clamp(22px, 2.6vw, 40px); font-weight: 800; color: var(--gold); min-height: 1.3em; margin-top: 6px; }
+.big { font-size: clamp(56px, 9vw, 130px); font-weight: 900; color: var(--gold); line-height: 1.1; }
+#mf { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+
+/* Editor & Setup Modal */
+.editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: right; }
+textarea, input[type="text"] {
+  width: 100%;
+  background: #081130;
+  color: #fff;
+  border: 1px solid #3d57b5;
+  border-radius: 12px;
+  padding: 10px;
+  font: inherit;
+  font-size: 15px;
+}
+textarea { min-height: 120px; }
+.box label { display: block; text-align: right; margin: 8px 0 4px; color: var(--gold); font-weight: 700; font-size: 15px; }
+
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 18px;
+  border-radius: 20px;
+  margin: 10px auto;
+  max-width: 560px;
+}
+.qr-box img {
+  width: 210px;
+  height: 210px;
+  border-radius: 16px;
+  border: 6px solid #fff;
+  background: #fff;
+}
+.room-code-big {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: var(--gold);
+  background: rgba(255, 210, 74, 0.14);
+  padding: 6px 22px;
+  border-radius: 14px;
+  border: 1px dashed var(--gold);
+}
+
+/* Toast & Confetti */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 30px);
+  background: linear-gradient(135deg, #ffe58f, #f59e0b);
+  color: #241500;
+  padding: 14px 28px;
+  border-radius: 20px;
+  font-size: clamp(18px, 2.2vw, 32px);
+  font-weight: 900;
+  z-index: 40;
+  opacity: 0;
+  transition: 0.4s;
+  text-align: center;
+  max-width: 90vw;
+  pointer-events: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+.cf { position: fixed; top: -30px; width: 12px; height: 18px; z-index: 35; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(115vh) rotate(720deg); } }
+
+/* ================= PLAYER MOBILE VIEW ================= */
+body.player-mode {
+  overflow-y: auto;
+  padding: 16px;
+  justify-content: flex-start;
+}
+.p-wrap {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.p-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.p-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  justify-content: center;
+}
+.p-team-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.p-team-btn {
+  padding: 18px 12px;
+  font-size: 20px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+}
+.p-team-btn.R { background: rgba(255, 107, 43, 0.25); border-color: var(--team-r); }
+.p-team-btn.L { background: rgba(43, 140, 255, 0.25); border-color: var(--team-l); }
+.p-team-btn.sel { transform: scale(1.04); box-shadow: 0 0 24px rgba(255, 255, 255, 0.35); color: #fff; }
+.p-team-btn.R.sel { background: var(--team-r); }
+.p-team-btn.L.sel { background: var(--team-l); }
+
+.p-ans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; min-height: 280px; }
+.p-ans-btn {
+  border-radius: 22px;
+  border: none;
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+}
+.p-ans-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.p-ans-btn.picked { outline: 6px solid #fff; transform: scale(1.03); }
+.p-ans-btn.dimmed { opacity: 0.3; }
+
+.p-duel-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.p-duel-btn {
+  padding: 24px 16px;
+  font-size: 24px;
+  border-radius: 20px;
+  border: none;
+  font-weight: 900;
+}
+
+@media (max-width: 920px) {
+  body:not(.player-mode) main { grid-template-columns: 1fr; overflow-y: auto; }
+  body:not(.player-mode) { overflow-y: auto; }
+  .editor-grid, .ans, .duel-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HOST SCREEN ==================== -->
+<div id="hostApp" style="display:flex;flex-direction:column;height:100%">
+  <header>
+    <div class="title-wrap">
+      <h1>🕯️ קרב החנוכיות – אגף דיגיטל</h1>
+      <span id="syncStatus" class="badge-live off"><span class="dot"></span><span id="syncText">מצב מקומי (ללא סנכרון ניידים)</span></span>
+    </div>
+    <div id="clock"><span id="tm">30:00</span><button id="tgo">▶</button><button id="trs">↺</button></div>
+    <div class="bar">
+      <button class="gold" id="bJoin">📱 חיבור ניידים (QR)</button>
+      <button id="bth">🙈 טיימר</button>
+      <button id="bed">✏️ עריכת שאלות</button>
+      <button id="bmute">🔊 קול</button>
+      <button id="bfs">⛶ מסך מלא</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="mw">
+      <div class="top-status">
+        <span class="order-note">🕯️ סדר ההדלקה: <b>קודם השמש ⭐</b> ואז נרות <b>1 ← 8 (משמאל לימין)</b></span>
+        <div class="active-buffs" id="buffsBar"></div>
+      </div>
+
+      <div id="pair"></div>
+
+      <div id="tg">
+        <button id="rst">🧹 איפוס חנוכיות</button>
+        <button id="bBonus">⚡ הפעל אור כפול לתור הבא</button>
+      </div>
+    </section>
+
+    <section id="ww">
+      <div id="turn" title="לחיצה מחליפה תור"></div>
+
+      <div class="dreidel-stage" id="dStage">
+        <div class="dreidel-glow"></div>
+        <div class="dreidel-toy" id="dreidelToy" title="לחצו לסובב את הסביבון!">
+          <div class="d-handle"></div>
+          <div class="d-cap"></div>
+          <div class="d-body">
+            <div class="d-letter" id="dLetter">נ</div>
+            <div class="d-cat" id="dCat">סובבו את הסביבון!</div>
+          </div>
+          <div class="d-tip"></div>
+        </div>
+      </div>
+
+      <button id="spin" class="gold">🪀 סובב סביבון <small>(רווח)</small></button>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== PLAYER MOBILE SCREEN ==================== -->
+<div id="playerApp" class="p-wrap" style="display:none">
+  <div class="p-header">
+    <div>
+      <div style="font-weight:900;color:var(--gold);font-size:18px">🕯️ אגף דיגיטל – שלט שחקן</div>
+      <div id="pSub" style="font-size:13px;color:var(--mut)">חדר: <b id="pRoomLbl">----</b></div>
+    </div>
+    <button class="sec" id="pChangeTeam" style="padding:6px 10px;font-size:12px">החלף קבוצה</button>
+  </div>
+  <div id="pContent" class="p-card"></div>
+</div>
+
+<!-- Modals -->
+<div id="modal" class="ov hide"><div class="box"><h2 id="mt"></h2><div id="mb"></div><div id="mf"></div></div></div>
+<div id="toast"></div>
+
+<div id="edit" class="ov hide">
+  <div class="box">
+    <h2>✏️ עריכת שאלות ותכנים</h2>
+    <p style="color:var(--mut);margin:0 0 12px;font-size:14px">ניתן להוסיף, למחוק או לערוך כל שורה. השינויים נשמרים אוטומטית בדפדפן.</p>
+    <div id="ef" class="editor-grid"></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+      <button class="gold" id="esave">💾 שמירה</button>
+      <button id="edef">↩️ שחזור ברירת מחדל</button>
+      <button class="sec" id="ecl">סגור ✕</button>
+    </div>
+  </div>
+</div>
+
+<div id="joinModal" class="ov hide">
+  <div class="box">
+    <h2>📱 הצטרפות מהנייד (סטייל Kahoot)</h2>
+    <div id="joinBody"></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+      <button class="sec" id="jcl">סגור ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK (Compat for zero-build single-file usage) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rnd = a => a[Math.random() * a.length | 0];
+
+/* ==================== DEFAULT CONTENT BANK ==================== */
+const D0 = {
+  trivia: [
+    "איזה משפט על חנוכה הוא השקר היחיד?|אסור להשתמש באור הנרות לתאורה|בלילה השמיני דולקות 9 להבות|יש חנוכייה רשמית עם 12 קנים|על הסביבון בישראל כתוב נ.ג.ה.פ|3",
+    "כמה נרות מדליקים בסך הכל בשמונת הלילות, בלי השמש?|28|36|44|64|2",
+    "בערך כמה סופגניות נאכלות בישראל בחנוכה?|כ-2 מיליון|כ-200 מיליון|כ-20 מיליון|כ-2 מיליארד|3",
+    "איזו אות מופיעה על סביבון בחו״ל ולא בישראל?|פ|נ|ג|ש|4",
+    "ב.ד.ח.ה על הסביבון של יום עבודה – מה זה?|בוקר דשן חג הולך|בדיוק דחינו את זה לשבוע הבא|בדיקת דחיפות חד-פעמית|בלי דאגות חבר׳ה|2",
+    "אם פך השמן היה סוללת טלפון, מה היה הנס?|100% שנגמר אחרי שעה|טעינה מהירה בחינם|מצב חיסכון|1% שמחזיק 8 ימים|4",
+    "מה הכי דומה לשמש בחנוכייה?|מכונת הקפה|ה-API שמדליק את כל השאר|ה-WiFi של הקומה|חדר הישיבות|2",
+    "ישיבת ״5 דקות״ שנמשכת שעה וחצי היא ההפך הגמור מ…?|סופגנייה|סביבון|נס פך השמן|שמש|3",
+    "אם ה-WiFi באולם היה נס חנוכה, מה היה ״נס גדול היה פה״?|כל האולם מחובר בלי להיתקע|אף אחד לא מחובר|רק אחד מחובר|הוא נעלם באמצע הישיבה|1",
+    "מה הכי דומה ל״באנו חושך לגרש״ בעולם הדיגיטל?|הדפסת מייל|עוד סיסמה|מעבר מאקסל ענק לדשבורד חי|עוד סרגל כלים בדפדפן|3",
+    "מי עמד בראש המרד שחגגנו בחנוכה?|מתתיהו ובניו|דוד המלך|שמשון|בר כוכבא|1",
+    "בערך מתי קרה נס פך השמן?|1948|165 לפנה״ס בערך|500 לספירה|1000 לפנה״ס|2",
+    "מה זה ״דריידל״?|סביבון ביידיש|סופגנייה|שיר חנוכה|מנהג|1",
+    "אם סופגנייה הייתה פיצ׳ר, מה הייתה ״הריבה בפנים״?|באג|פרסומת|הסכם שימוש|הדבר הכי טוב שמסתתר בלב הפיצ׳ר|4"
+  ],
+  challenges: [
+    "סביבון סוב סוב – קבוצתי! כל צד שר ומסתובב במקום בקול הכי חזק 🪀 (הקהל מצביע בנייד!)",
+    "קרב ריקודים: כל צד ממציא ריקוד חנוכה של 4 תנועות ומבצע ביחד (הקהל מצביע בנייד!)",
+    "חנוכייה חיה: כל צד בונה חנוכייה מהאנשים עצמם – ידיים באוויר כמו להבות ושמש במרכז 🕯️",
+    "מקהלת התראות: כל צד מחקה צלילי טלפון (וואטסאפ, מייל, טימס) – אחדות מושלמת מנצחת 📱",
+    "גל מקסיקני: איזה צד עושה את הגל הכי מהיר ומרשים באולם?",
+    "סלוגן קבוצתי: כל צד ממציא סלוגן ל״אגף דיגיטל מדליק״ וצועק אותו יחד אחרי 3-2-1!"
+  ],
+  songs: [
+    "מעוז צור",
+    "נרות חנוכה",
+    "אני וסביבון",
+    "הנרות הללו",
+    "באנו חושך לגרש",
+    "סביבון סוב סוב סוב",
+    "ימי החנוכה"
+  ],
+  twists: [
+    "גימל – ״גדול!״ הצד המפגר מקבל נר נחמה 🕯️|CATCHUP",
+    "שין – ״שדרוג מערכת!״ אור כפול לתור הבא – התשובה הבאה שווה 2 נרות! ⚡|DOUBLE",
+    "הא – ״החלפת שרתים!״ הצדדים מחליפים את הנר האחרון ביניהם (אם יש פער) 🔄|SWAP",
+    "נון – ״נפל השרת!״ 🫠 דילוג על תור – התור עובר מיד לצד השני!|SKIP",
+    "פ – ״פריצת אבטחה!״ הצד שבתור גונב נר מהצד השני (אם יש לו לפחות נר 1) 🦹|STEAL",
+    "גימל – ״דיפלוי מושלם!״ נר מתנה לשני הצדדים ביחד! 🎆|BOTH"
+  ]
+};
+
+const NM = {
+  trivia: "שאלות טריוויה (שאלה | א | ב | ג | ד | מספר תשובה נכונה 1-4)",
+  challenges: "משימות ואתגרי אולם (הקהל מצביע בנייד מי ניצח!)",
+  songs: "שירים לקרב שירה (הקהל מצביע בנייד איזה צד שר טוב יותר!)",
+  twists: "אפקטים של סביבון (טקסט | קוד: CATCHUP / DOUBLE / SWAP / SKIP / STEAL / BOTH)"
+};
+
+let DB = JSON.parse(JSON.stringify(D0));
+try {
+  const s = localStorage.getItem('hkDB_v2');
+  if (s) DB = Object.assign(DB, JSON.parse(s));
+} catch (e) {}
+
+let bag = {};
+const pick = k => {
+  if (!bag[k] || !bag[k].length) bag[k] = shuf([...DB[k].keys()]);
+  return DB[k][bag[k].pop()];
+};
+
+/* ==================== AUDIO ==================== */
+let AC, muted = false;
+const ac = () => {
+  if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  if (AC && AC.state === 'suspended') AC.resume();
+  return AC;
+};
+function beep(f, d = 0.08, t = 'sine', v = 0.14, at = 0) {
+  if (muted) return;
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + at;
+  o.type = t; o.frequency.value = f;
+  g.gain.setValueAtTime(v, s);
+  g.gain.exponentialRampToValueAtTime(0.0001, s + d);
+  o.connect(g); g.connect(a.destination);
+  o.start(s); o.stop(s + d);
+}
+const success = () => [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.28, 'triangle', 0.18, i * 0.11));
+const sad = () => [300, 230].forEach((f, i) => beep(f, 0.28, 'sawtooth', 0.12, i * 0.18));
+
+/* ==================== GAME STATE & CANDLE ORDER ====================
+   Order requested: FIRST SHAMASH (index 0), THEN LEFT-TO-RIGHT 1..8!
+   Visual layout in .mr (direction: ltr): [0 (Shamash), 1, 2, 3, 4, 5, 6, 7, 8]
+   Lighting sequence: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 (9 total!)
+*/
+const VISUAL_ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+const LIGHT_SEQ = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+const CN = [
+  ["⭐", "השמש", "לכל מי שמדליק את כולם באגף דיגיטל"],
+  ["☁️", "נר 1", "ליציבות – שהכול למעלה גם ביום ראשון"],
+  ["🔐", "נר 2", "לאבטחת מידע ולסיסמאות שזוכרים"],
+  ["📊", "נר 3", "לדאטה ולדשבורד שמראה בדיוק מה שצריך"],
+  ["🤖", "נר 4", "לבינה מלאכותית ולפרומפטים שעובדים במכה ראשונה"],
+  ["🎨", "נר 5", "לחוויית משתמש ולכפתור שנמצא בדיוק במקום"],
+  ["💻", "נר 6", "לפיתוח ולקוד שעובד גם בפרודקשן"],
+  ["🛟", "נר 7", "לתמיכה – לכל תקלה שהפכה ל״תודה!״"],
+  ["🏆", "נר 8", "לניצחון של אגף דיגיטל – חג אורים שמח!"]
+];
+
+const SD = { R: 'הצד הימני', L: 'הצד השמאלי' };
+let lit = { R: Array(9).fill(false), L: Array(9).fill(false) };
+let turn = 'R';
+let cs = 'R';
+let fin = false;
+let cardT = false;
+let doubleLight = { R: false, L: false };
+let tt = null;
+
+const cnt = s => lit[s].filter(Boolean).length;
+
+function toast(h) {
+  const t = $('#toast');
+  t.innerHTML = h;
+  t.classList.add('show');
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove('show'), 4200);
+}
+
+function renderBuffs() {
+  const bar = $('#buffsBar');
+  const pills = [];
+  if (doubleLight.R) pills.push(`<span class="buff-pill">⚡ אור כפול פעיל: ${SD.R}</span>`);
+  if (doubleLight.L) pills.push(`<span class="buff-pill">⚡ אור כפול פעיל: ${SD.L}</span>`);
+  bar.innerHTML = pills.join('');
+}
+
+function buildM() {
+  $('#pair').innerHTML = ['R', 'L'].map(s => `
+    <div class="mn ${s}" id="mn${s}">
+      <div class="mn-head">
+        <h3 id="h${s}"></h3>
+        <span class="score-pill" id="sc${s}">0 / 9</span>
+      </div>
+      <div class="mr">
+        ${VISUAL_ORDER.map(i => `
+          <div class="cw">
+            <div class="cn ${i === 0 ? 'sh' : ''}" data-i="${i}" data-s="${s}"></div>
+            <div class="lb">${i === 0 ? '⭐<br>שמש' : i}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="st"></div>
+    </div>
+  `).join('');
+}
+
+function drawM() {
+  for (const s of ['R', 'L']) {
+    const nextIdx = LIGHT_SEQ.find(k => !lit[s][k]);
+    document.querySelectorAll('#mn' + s + ' .cn').forEach(e => {
+      const idx = +e.dataset.i;
+      e.classList.toggle('on', lit[s][idx]);
+      e.classList.toggle('next-target', idx === nextIdx && !fin);
+    });
+    $('#h' + s).innerHTML = (s === 'R' ? '👉 ' : '👈 ') + SD[s];
+    $('#sc' + s).textContent = cnt(s) + ' / 9';
+    $('#mn' + s).classList.toggle('turn', turn === s);
+  }
+  renderBuffs();
+  syncHostState();
+}
+
+function rt() {
+  const t = $('#turn');
+  t.className = turn;
+  t.textContent = turn === 'R' ? '👉 תור: הצד הימני' : '👈 תור: הצד השמאלי';
+  drawM();
+}
+
+function flip() {
+  turn = turn === 'R' ? 'L' : 'R';
+  rt();
+}
+
+function setLit(s, i, v) {
+  lit[s][i] = v;
+  if (v) beep(620 + i * 45, 0.2, 'triangle');
+  drawM();
+  if (cnt(s) === 9 && !fin) {
+    fin = true;
+    setTimeout(() => finale(s), 1000);
+  }
+  if (cnt('R') < 9 && cnt('L') < 9) fin = false;
+}
+
+function lightOne(s) {
+  const i = LIGHT_SEQ.find(k => !lit[s][k]);
+  if (i === undefined || fin) return null;
+  setLit(s, i, true);
+  return i;
+}
+
+function lightNext(s = cs, forceCount = null) {
+  let count = forceCount !== null ? forceCount : 1;
+  if (forceCount === null && doubleLight[s]) {
+    count = 2;
+    doubleLight[s] = false;
+    renderBuffs();
+  }
+  let litIndices = [];
+  for (let c = 0; c < count; c++) {
+    const idx = lightOne(s);
+    if (idx !== null) litIndices.push(idx);
+  }
+  if (litIndices.length) {
+    const last = litIndices[litIndices.length - 1];
+    const title = litIndices.map(i => (i === 0 ? '⭐ השמש' : 'נר ' + i)).join(' + ');
+    toast(`🕯️ ${SD[s]} הדליק: ${title}!<br><small style="font-weight:600">${CN[last][2]}</small>`);
+    return true;
+  }
+  return false;
+}
+
+function extinguishOne(s) {
+  const rev = [...LIGHT_SEQ].reverse();
+  const i = rev.find(k => lit[s][k]);
+  if (i === undefined) return false;
+  setLit(s, i, false);
+  return true;
+}
+
+function conf() {
+  const cs = ['#ff3b5c', '#2b8cff', '#ffd24a', '#2ee59d', '#fff', '#ff7b39'];
+  for (let i = 0; i < 110; i++) {
+    const d = document.createElement('div');
+    d.className = 'cf';
+    d.style.left = Math.random() * 100 + 'vw';
+    d.style.background = rnd(cs);
+    d.style.animationDuration = (2.4 + Math.random() * 2.8) + 's';
+    d.style.animationDelay = Math.random() * 1.2 + 's';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 7500);
+  }
+}
+
+function finale(s) {
+  setRemotePrompt({ mode: 'finale', winner: SD[s] });
+  card('🏆 ' + SD[s] + ' ניצח בקרב החנוכיות! 🏆', `<div class="big">🎉🕎🎉</div><div class="q">כל 9 הנרות (השמש + 8 הנרות) של ${SD[s]} דולקים!</div>`);
+  success();
+  conf();
+  setTimeout(() => [784, 988, 1175, 1568].forEach((f, i) => beep(f, 0.38, 'triangle', 0.2, i * 0.14)), 650);
+}
+
+/* ==================== DREIDEL (סביבון) LOGIC ==================== */
+const DREIDEL_FACES = [
+  { letter: 'נ', cat: '🧠 טריוויה מהנייד', ty: 't', title: 'שאלת טריוויה – כולם מצביעים בנייד!' },
+  { letter: 'ג', cat: '🔥 שאלת בונוס (2 נרות!)', ty: 't_double', title: 'שאלת אור כפול – שווה 2 נרות!' },
+  { letter: 'ה', cat: '🎤 קרב שירה (הצבעת קהל)', ty: 's', title: 'דו-קרב שירה – הקהל מכריע בנייד!' },
+  { letter: 'פ', cat: '👏 אתגר אולם (הצבעת קהל)', ty: 'c', title: 'משימת אולם – הקהל מצביע בנייד!' },
+  { letter: 'ש', cat: '🪀 טוויסט סביבון!', ty: 'w', title: 'הסביבון נפל על אפקט מיוחד!' },
+  { letter: 'ג', cat: '🧠 טריוויה מהנייד', ty: 't', title: 'שאלת טריוויה – כולם מצביעים בנייד!' }
+];
+
+let spinning = false, cd = null, triv = null, activeRoundId = null, currentVotes = {};
+const open = () => !$('#modal').classList.contains('hide') || !$('#edit').classList.contains('hide') || !$('#joinModal').classList.contains('hide');
+
+function spinDreidel() {
+  if (spinning || open()) return;
+  ac();
+  spinning = true;
+  const stage = $('#dStage');
+  stage.classList.add('spinning');
+
+  const face = rnd(DREIDEL_FACES);
+  const letters = ['נ', 'ג', 'ה', 'פ', 'ש'];
+  const labels = ['מסתובב...', 'מה ייצא?', 'טריוויה?', 'אתגר?', 'טוויסט?'];
+
+  let tick = 0;
+  const flicker = setInterval(() => {
+    $('#dLetter').textContent = letters[tick % letters.length];
+    $('#dCat').textContent = labels[tick % labels.length];
+    beep(340 + (tick % 6) * 55, 0.045, 'square', 0.07);
+    tick++;
+  }, 110);
+
+  setTimeout(() => {
+    clearInterval(flicker);
+    stage.classList.remove('spinning');
+    $('#dLetter').textContent = face.letter;
+    $('#dCat').textContent = face.cat;
+    spinning = false;
+    success();
+    showCard(face);
+  }, 2400);
+}
+
+/* ==================== CARDS & LIVE VOTING ==================== */
+function card(t, b, btns = []) {
+  $('#mt').textContent = t;
+  $('#mb').innerHTML = b;
+  const f = $('#mf');
+  f.innerHTML = '';
+  btns.concat([['סגור ✕', closeCard, 'sec']]).forEach(([l, fn, c]) => {
+    const x = document.createElement('button');
+    x.textContent = l;
+    x.className = c || '';
+    x.onclick = () => fn(x);
+    f.appendChild(x);
+  });
+  $('#modal').classList.remove('hide');
+}
+
+function closeCard() {
+  clearInterval(cd);
+  triv = null;
+  activeRoundId = null;
+  setRemotePrompt({ mode: 'waiting' });
+  $('#modal').classList.add('hide');
+  if (cardT) {
+    cardT = false;
+    flip();
+  }
+}
+
+function countdown(s, el, done) {
+  clearInterval(cd);
+  const r = () => {
+    if (!el) return;
+    el.textContent = s;
+    el.classList.toggle('hot', s <= 5 && s > 0);
+  };
+  r();
+  cd = setInterval(() => {
+    s--;
+    if (s <= 5 && s > 0) beep(880, 0.12, 'square');
+    r();
+    if (s <= 0) {
+      clearInterval(cd);
+      beep(330, 0.6, 'sawtooth', 0.18);
+      done && done();
+    }
+  }, 1000);
+}
+
+const OK = [
+  "נס! הנר נדלק 🕯️",
+  "דיפלוי הצליח – האור גדל! 🔥",
+  "אגף דיגיטל מדליק! 💛",
+  "אפס באגים, הלהבה עולה 🕯️"
+];
+const BAD = [
+  "אופס – ״עובד אצלי במחשב״ 🪀 אבל לא פה",
+  "הרוב טעה, אבל הסופגניות נכונות 🍩",
+  "שגיאה 404: התשובה לא נמצאה. הזדמנות לגניבה!"
+];
+const NOC = [
+  "אין הכרעה? מישהו כבר אומר ״נקבע על זה פגישה״ 🗓️",
+  "הזמן נגמר ללא תשובה – התור עובר!"
+];
+
+function getMajorityAnswer() {
+  const counts = [0, 0, 0, 0];
+  Object.values(currentVotes).forEach(v => {
+    if (typeof v.choice === 'number' && v.choice >= 0 && v.choice <= 3) counts[v.choice]++;
+  });
+  const total = counts.reduce((a, b) => a + b, 0);
+  if (total === 0) return null;
+  let maxVal = -1, bestIdx = 0;
+  counts.forEach((c, i) => { if (c > maxVal) { maxVal = c; bestIdx = i; } });
+  return bestIdx;
+}
+
+function reveal(j) {
+  if (!triv || triv.done) return;
+  triv.done = true;
+  clearInterval(cd);
+
+  // If timer expired (j === -2), check if mobile audience voted!
+  if (j === -2) {
+    const maj = getMajorityAnswer();
+    j = maj !== null ? maj : -1;
+  }
+
+  triv.ok = (j === triv.ans);
+  document.querySelectorAll('.a').forEach((e, k) => e.classList.add(k == triv.ans ? 'right' : 'dim'));
+  const m = $('#msg');
+  if (j === triv.ans) {
+    m.textContent = rnd(OK);
+    success();
+    setTimeout(() => lightNext(cs, triv.candlesReward), 600);
+  } else {
+    m.textContent = j < 0 ? rnd(NOC) : rnd(BAD);
+    sad();
+  }
+  setRemotePrompt({ mode: 'reveal', correct: triv.ans });
+}
+
+function updateLiveVoteUI() {
+  const votes = Object.values(currentVotes);
+  const total = votes.length;
+
+  if (triv) {
+    const counts = [0, 0, 0, 0];
+    votes.forEach(v => { if (typeof v.choice === 'number' && counts[v.choice] !== undefined) counts[v.choice]++; });
+    const totEl = $('#totVotes');
+    if (totEl) totEl.textContent = total;
+    for (let i = 0; i < 4; i++) {
+      const cEl = $('#vc' + i);
+      const bEl = $('#vb' + i);
+      if (cEl) cEl.textContent = counts[i] + ' קולות';
+      if (bEl) bEl.style.width = (total ? Math.round((counts[i] / total) * 100) : 0) + '%';
+    }
+  } else if ($('#duelR')) {
+    let rCount = 0, lCount = 0;
+    votes.forEach(v => {
+      if (v.choice === 'R') rCount++;
+      if (v.choice === 'L') lCount++;
+    });
+    $('#duelR').textContent = rCount;
+    $('#duelL').textContent = lCount;
+  }
+}
+
+function showCard(face) {
+  cs = turn;
+  cardT = true;
+  currentVotes = {};
+  activeRoundId = 'r_' + Date.now();
+  const T = `${face.letter} · ${face.title} (${SD[cs]})`;
+
+  if (face.ty === 't' || face.ty === 't_double') {
+    const reward = face.ty === 't_double' ? 2 : 1;
+    const [q, a, b, c, d, k] = pick('trivia').split('|').map(x => x.trim());
+    triv = { ans: (+k || 1) - 1, done: false, candlesReward: reward };
+
+    setRemotePrompt({
+      mode: 'trivia',
+      roundId: activeRoundId,
+      team: SD[cs],
+      question: q,
+      options: [a, b, c, d]
+    });
+
+    card(
+      T,
+      `<div class="live-votes-strip">📱 הצבעות מהניידים: <span id="totVotes" style="color:var(--gold)">0</span></div>
+       <div class="qr"><div class="q">${esc(q)}</div><div id="cdn" class="cdn">20</div></div>
+       <div class="ans">
+         ${[a, b, c, d].map((o, j) => `
+           <button class="a a${j}" data-j="${j}">
+             <div class="a-main"><i>${'▲◆●■'[j]}</i><b>${j + 1}</b><span>${esc(o)}</span></div>
+             <span class="vote-count" id="vc${j}">0 קולות</span>
+             <div class="vote-bar-bg" id="vb${j}" style="width:0%"></div>
+           </button>
+         `).join('')}
+       </div>
+       <div id="msg" class="msg"></div>`,
+      [
+        ['✅ נעל והצג תשובה', () => reveal(-2), 'gold'],
+        ['🦹 גניבה לצד השני', () => {
+          if (triv && triv.done && !triv.ok && !triv.st) {
+            triv.st = 1;
+            lightNext(cs === 'R' ? 'L' : 'R', 1);
+          } else {
+            toast('אפשר לגנוב רק אחרי שהצד שבתור טעה!');
+          }
+        }],
+        ['🔁 אפס טיימר', () => { if (!triv.done) countdown(20, $('#cdn'), () => reveal(-2)); }]
+      ]
+    );
+    countdown(20, $('#cdn'), () => reveal(-2));
+
+  } else if (face.ty === 'w') {
+    const [txt, codeRaw] = pick('twists').split('|').map(x => x.trim());
+    const code = (codeRaw || '').toUpperCase();
+    const other = cs === 'R' ? 'L' : 'R';
+
+    card(T, `<div class="big">🪀</div><div class="q">${esc(txt)}</div><div id="msg" class="msg"></div>`);
+
+    setTimeout(() => {
+      if (code === 'CATCHUP') {
+        const target = cnt('R') === cnt('L') ? cs : (cnt('R') < cnt('L') ? 'R' : 'L');
+        lightNext(target, 1);
+      } else if (code === 'DOUBLE') {
+        doubleLight[cs] = true;
+        renderBuffs();
+        toast(`⚡ אור כפול הופעל עבור ${SD[cs]} לתור הבא!`);
+      } else if (code === 'SWAP') {
+        if (cnt(other) > cnt(cs)) {
+          extinguishOne(other);
+          lightNext(cs, 1);
+          toast(`🔄 ${SD[cs]} שאב נר מהצד המוביל!`);
+        } else {
+          lightNext(cs, 1);
+        }
+      } else if (code === 'SKIP') {
+        toast(`🫠 נפל השרת! התור של ${SD[cs]} מדולג.`);
+      } else if (code === 'STEAL') {
+        if (extinguishOne(other)) {
+          lightNext(cs, 1);
+          toast(`🦹 ${SD[cs]} גנב נר מ-${SD[other]}!`);
+        } else {
+          lightNext(cs, 1);
+        }
+      } else if (code === 'BOTH') {
+        lightNext('R', 1);
+        setTimeout(() => lightNext('L', 1), 600);
+      }
+    }, 700);
+
+  } else if (face.ty === 'c' || face.ty === 's') {
+    const isSong = face.ty === 's';
+    const promptTxt = isSong
+      ? `שני הצדדים שרים את השיר: "${pick('songs')}" – הקהל מצביע בנייד מי נתן ביצוע יותר טוב!`
+      : pick('challenges');
+
+    setRemotePrompt({
+      mode: 'duel',
+      roundId: activeRoundId,
+      title: isSong ? '🎤 קרב שירה' : '👏 אתגר אולם',
+      prompt: promptTxt
+    });
+
+    card(
+      T,
+      `<div class="q">${esc(promptTxt)}</div>
+       <div class="duel-grid">
+         <div class="duel-card R">
+           <div style="font-weight:900;font-size:22px">👉 ${SD.R}</div>
+           <div class="duel-votes" id="duelR">0</div>
+           <div style="font-size:14px;color:var(--mut)">הצבעות מהניידים</div>
+         </div>
+         <div class="duel-card L">
+           <div style="font-weight:900;font-size:22px">👈 ${SD.L}</div>
+           <div class="duel-votes" id="duelL">0</div>
+           <div style="font-size:14px;color:var(--mut)">הצבעות מהניידים</div>
+         </div>
+       </div>
+       <div id="cdn" class="cdn" style="font-size:56px">25</div>`,
+      [
+        ['⏱️ הפעל 25 שניות', () => countdown(25, $('#cdn'))],
+        ['👉 ניצחון לימני 🕯️', () => { closeCard(); lightNext('R'); }, 'gold'],
+        ['👈 ניצחון לשמאלי 🕯️', () => { closeCard(); lightNext('L'); }, 'gold'],
+        ['🤝 תיקו (נר לשניהם)', () => { closeCard(); lightNext('R'); setTimeout(() => lightNext('L'), 500); }]
+      ]
+    );
+  }
+}
+
+$('#mb').onclick = e => {
+  const b = e.target.closest('.a');
+  if (b) reveal(+b.dataset.j);
+};
+
+/* ==================== TIMER & CONTROLS ==================== */
+let Secs = 1800, ti = null;
+const showT = () => {
+  $('#tm').textContent = String(Secs / 60 | 0).padStart(2, '0') + ':' + String(Secs % 60).padStart(2, '0');
+  $('#tm').classList.toggle('warn', Secs <= 300 && Secs > 0);
+};
+$('#tgo').onclick = () => {
+  if (ti) { clearInterval(ti); ti = null; $('#tgo').textContent = '▶'; }
+  else {
+    ac();
+    $('#tgo').textContent = '⏸';
+    ti = setInterval(() => {
+      if (--Secs <= 0) { Secs = 0; clearInterval(ti); ti = null; $('#tgo').textContent = '▶'; success(); }
+      showT();
+    }, 1000);
+  }
+};
+$('#trs').onclick = () => { clearInterval(ti); ti = null; Secs = 1800; $('#tgo').textContent = '▶'; showT(); };
+$('#bth').onclick = () => {
+  const h = $('#clock').style.display === 'none';
+  $('#clock').style.display = h ? 'flex' : 'none';
+  $('#bth').textContent = h ? '🙈 טיימר' : '👁️ טיימר';
+};
+$('#bmute').onclick = () => { muted = !muted; $('#bmute').textContent = muted ? '🔇 מושתק' : '🔊 קול'; };
+$('#bfs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };
+$('#spin').onclick = spinDreidel;
+$('#dreidelToy').onclick = spinDreidel;
+
+document.addEventListener('keydown', e => {
+  if (/TEXTAREA|INPUT/.test(e.target.tagName)) return;
+  if (e.code === 'Escape') { closeCard(); $('#edit').classList.add('hide'); $('#joinModal').classList.add('hide'); }
+  else if (e.code === 'Space') { e.preventDefault(); spinDreidel(); }
+  else if (triv && '1234'.includes(e.key) && e.key) reveal(+e.key - 1);
+});
+
+/* ==================== CONTENT EDITOR ==================== */
+$('#bed').onclick = () => {
+  $('#ef').innerHTML = Object.keys(NM).map(k => `
+    <div>
+      <label>${NM[k]}</label>
+      <textarea data-k="${k}">${esc(DB[k].join('\n'))}</textarea>
+    </div>
+  `).join('');
+  $('#edit').classList.remove('hide');
+};
+$('#ecl').onclick = () => $('#edit').classList.add('hide');
+function store() {
+  bag = {};
+  try { localStorage.setItem('hkDB_v2', JSON.stringify(DB)); } catch (e) {}
+}
+$('#esave').onclick = () => {
+  document.querySelectorAll('#ef textarea').forEach(t => {
+    let l = t.value.split('\n').map(s => s.trim()).filter(Boolean);
+    if (t.dataset.k === 'trivia') l = l.filter(s => s.split('|').length >= 6);
+    if (t.dataset.k === 'twists') l = l.filter(s => s.includes('|'));
+    if (l.length) DB[t.dataset.k] = l;
+  });
+  store();
+  $('#edit').classList.add('hide');
+  toast('💾 השאלות והתכנים נשמרו בהצלחה!');
+};
+$('#edef').onclick = () => { DB = JSON.parse(JSON.stringify(D0)); store(); $('#bed').click(); toast('↩️ שוחזרו שאלות ברירת המחדל'); };
+
+/* ==================== BOARD CLICKS ==================== */
+$('#pair').onclick = e => {
+  const c = e.target.closest('.cn');
+  if (c) {
+    const s = c.dataset.s, i = +c.dataset.i;
+    setLit(s, i, !lit[s][i]);
+  }
+};
+$('#rst').onclick = () => {
+  lit.R.fill(false); lit.L.fill(false);
+  doubleLight = { R: false, L: false };
+  fin = false;
+  drawM();
+  toast('🧹 החנוכיות אופסו!');
+};
+$('#bBonus').onclick = () => {
+  doubleLight[turn] = !doubleLight[turn];
+  renderBuffs();
+  toast(doubleLight[turn] ? `⚡ אור כפול הופעל עבור ${SD[turn]}!` : 'אור כפול בוטל');
+};
+$('#turn').onclick = () => { turn = turn === 'R' ? 'L' : 'R'; rt(); };
+
+/* ==================== FIREBASE REAL-TIME SYNC (HOST + MOBILE) ==================== */
+const urlParams = new URLSearchParams(window.location.search);
+const isPlayer = urlParams.get('mode') === 'player';
+let roomCode = urlParams.get('room') || localStorage.getItem('hkRoom') || String(1000 + Math.floor(Math.random() * 9000));
+localStorage.setItem('hkRoom', roomCode);
+
+let fbDb = null;
+let roomRef = null;
+let fbConfigStr = urlParams.get('cfg') || localStorage.getItem('hkFbCfg') || '';
+
+function initFirebase(cfgJsonStr) {
+  try {
+    const cfg = typeof cfgJsonStr === 'string' ? JSON.parse(cfgJsonStr) : cfgJsonStr;
+    if (!cfg || !cfg.databaseURL) return false;
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    fbDb = firebase.database();
+    localStorage.setItem('hkFbCfg', JSON.stringify(cfg));
+    fbConfigStr = JSON.stringify(cfg);
+    roomRef = fbDb.ref('hanukkah_rooms/' + roomCode);
+
+    if (!isPlayer) {
+      $('#syncStatus').classList.remove('off');
+      $('#syncText').textContent = 'מחובר לניידים · חדר ' + roomCode;
+      syncHostState();
+      setRemotePrompt({ mode: 'waiting' });
+      roomRef.child('votes').on('value', snap => {
+        const allRounds = snap.val() || {};
+        currentVotes = activeRoundId && allRounds[activeRoundId] ? allRounds[activeRoundId] : {};
+        updateLiveVoteUI();
+      });
+    } else {
+      startPlayerListener();
+    }
+    return true;
+  } catch (err) {
+    console.error('Firebase init failed:', err);
+    return false;
+  }
+}
+
+function syncHostState() {
+  if (!roomRef || isPlayer) return;
+  roomRef.child('state').set({
+    turn,
+    scoreR: cnt('R'),
+    scoreL: cnt('L'),
+    updatedAt: Date.now()
+  });
+}
+
+function setRemotePrompt(payload) {
+  if (!roomRef || isPlayer) return;
+  roomRef.child('prompt').set(Object.assign({ updatedAt: Date.now() }, payload));
+}
+
+function getJoinUrl() {
+  const base = window.location.origin + window.location.pathname;
+  const u = new URL(base);
+  u.searchParams.set('mode', 'player');
+  u.searchParams.set('room', roomCode);
+  if (fbConfigStr) u.searchParams.set('cfg', fbConfigStr);
+  return u.toString();
+}
+
+$('#bJoin').onclick = () => {
+  const connected = !!fbDb;
+  const joinUrl = getJoinUrl();
+  const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(joinUrl)}`;
+
+  $('#joinBody').innerHTML = connected ? `
+    <p style="color:var(--mut);font-size:16px">סרקו את הברקוד מהטלפון כדי להצטרף ולבחור תשובות בזמן אמת:</p>
+    <div class="qr-box">
+      <img src="${qrImg}" alt="QR Code">
+      <div>קוד חדר:</div>
+      <div class="room-code-big">${roomCode}</div>
+      <input type="text" readonly value="${esc(joinUrl)}" onclick="this.select()" style="text-align:center;font-size:13px">
+      <button class="sec" onclick="navigator.clipboard?.writeText('${esc(joinUrl)}');toast('📋 הקישור הועתק!')">📋 העתק קישור לשליחה בוואטסאפ</button>
+    </div>
+  ` : `
+    <div style="text-align:right;max-width:680px;margin:0 auto;line-height:1.6">
+      <p>כדי שכל משתתף יוכל להצביע מהנייד שלו בזמן אמת מכל מקום, יש לחבר מסד נתונים חינמי של <b>Firebase Realtime Database</b> (הגדרה חד-פעמית של דקה):</p>
+      <ol style="color:var(--mut);font-size:15px">
+        <li>נכנסים ל-<a href="https://console.firebase.google.com/" target="_blank" style="color:var(--gold)">Firebase Console</a>, יוצרים פרויקט חינמי ולוחצים על <b>Build → Realtime Database → Create Database</b> (במצב Test Mode).</li>
+        <li>נכנסים להגדרות הפרויקט (גלגל שיניים → Project Settings), מוסיפים אפליקציית Web (<code>&lt;/&gt;</code>) ומעתיקים את אובייקט ה-<code>firebaseConfig</code> (או רק את ה-<code>databaseURL</code>).</li>
+        <li>מדביקים כאן למטה ולוחצים על "חבר עכשיו":</li>
+      </ol>
+      <label>הדבק כאן את הגדרות ה-Firebase (JSON או כתובת databaseURL):</label>
+      <textarea id="fbInput" placeholder='{"apiKey":"...","databaseURL":"https://your-project-default-rtdb.firebaseio.com",...}' style="min-height:95px;direction:ltr">${esc(fbConfigStr)}</textarea>
+      <div style="text-align:center;margin-top:12px">
+        <button class="gold" id="fbConnectBtn">🚀 חבר ניידים וצור QR</button>
+      </div>
+    </div>
+  `;
+  $('#joinModal').classList.remove('hide');
+
+  const btn = $('#fbConnectBtn');
+  if (btn) {
+    btn.onclick = () => {
+      let raw = $('#fbInput').value.trim();
+      if (raw.startsWith('http')) raw = JSON.stringify({ databaseURL: raw });
+      else {
+        // Allow JS object literal paste from Firebase console
+        const m = raw.match(/\{[\s\S]*\}/);
+        if (m) {
+          raw = m[0].replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
+        }
+      }
+      if (initFirebase(raw)) {
+        toast('✅ מחובר! הברקוד מוכן לסריקה');
+        $('#bJoin').click();
+      } else {
+        toast('❌ לא זוהתה כתובת databaseURL תקינה');
+      }
+    };
+  }
+};
+$('#jcl').onclick = () => $('#joinModal').classList.add('hide');
+
+/* ==================== PLAYER MOBILE APP LOGIC ==================== */
+let playerId = localStorage.getItem('hkPlayerId') || ('p_' + Math.random().toString(36).slice(2, 10));
+localStorage.setItem('hkPlayerId', playerId);
+let playerTeam = localStorage.getItem('hkPlayerTeam') || '';
+let lastAnsweredRound = '';
+let lastPickedChoice = null;
+let latestPrompt = { mode: 'waiting' };
+
+function renderPlayerUI() {
+  $('#pRoomLbl').textContent = roomCode;
+  const box = $('#pContent');
+
+  if (!fbDb) {
+    box.innerHTML = `<div style="font-size:44px">⚠️</div><h3>חסר חיבור לחדר</h3><p style="color:var(--mut)">יש לסרוק מחדש את קוד ה-QR מהמסך הראשי.</p>`;
+    return;
+  }
+
+  if (!playerTeam) {
+    box.innerHTML = `
+      <div style="font-size:42px">🕎</div>
+      <h2 style="margin:0;color:var(--gold)">באיזה צד אתם יושבים?</h2>
+      <p style="color:var(--mut);margin:0">בחרו את הקבוצה שלכם כדי להתחיל להצביע:</p>
+      <div class="p-team-btns">
+        <button class="p-team-btn R" onclick="pickTeam('R')">👉 הצד הימני</button>
+        <button class="p-team-btn L" onclick="pickTeam('L')">👈 הצד השמאלי</button>
+      </div>
+    `;
+    return;
+  }
+
+  const p = latestPrompt || { mode: 'waiting' };
+
+  if (p.mode === 'trivia') {
+    const already = lastAnsweredRound === p.roundId;
+    box.innerHTML = `
+      <div style="font-size:14px;color:var(--gold);font-weight:800">🧠 שאלת טריוויה · תור ${esc(p.team || '')}</div>
+      <div style="font-size:20px;font-weight:900;line-height:1.3">${esc(p.question || '')}</div>
+      <div class="p-ans-grid">
+        ${['▲', '◆', '●', '■'].map((sym, idx) => `
+          <button class="p-ans-btn a${idx} ${already ? (lastPickedChoice === idx ? 'picked' : 'dimmed') : ''}"
+                  onclick="submitVote('${p.roundId}', ${idx})">
+            <span>${sym}</span>
+            <span style="font-size:18px">${idx + 1}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div style="font-size:15px;font-weight:700;color:${already ? 'var(--ok)' : 'var(--mut)'}">
+        ${already ? '✅ הבחירה שלך נקלטה! ממתינים לתוצאות...' : 'לחצו על הצבע/מספר של התשובה הנכונה'}
+      </div>
+    `;
+  } else if (p.mode === 'duel') {
+    const already = lastAnsweredRound === p.roundId;
+    box.innerHTML = `
+      <div style="font-size:16px;color:var(--gold);font-weight:800">${esc(p.title || 'הצבעת קהל')}</div>
+      <div style="font-size:18px;font-weight:700;line-height:1.35">${esc(p.prompt || '')}</div>
+      <div class="p-duel-grid">
+        <button class="p-duel-btn p-team-btn R ${already && lastPickedChoice === 'R' ? 'sel' : ''}"
+                onclick="submitVote('${p.roundId}', 'R')">👉 הצד הימני ניצח!</button>
+        <button class="p-duel-btn p-team-btn L ${already && lastPickedChoice === 'L' ? 'sel' : ''}"
+                onclick="submitVote('${p.roundId}', 'L')">👈 הצד השמאלי ניצח!</button>
+      </div>
+      <div style="font-size:15px;font-weight:700;color:${already ? 'var(--ok)' : 'var(--mut)'}">
+        ${already ? '✅ ההצבעה שלך נרשמה!' : 'הצביעו למי שהיה טוב יותר!'}
+      </div>
+    `;
+  } else if (p.mode === 'reveal') {
+    const won = lastPickedChoice === p.correct;
+    box.innerHTML = `
+      <div style="font-size:56px">${lastPickedChoice === null ? '⏳' : (won ? '🎉' : '😅')}</div>
+      <h2 style="margin:0;color:var(--gold)">${lastPickedChoice === null ? 'הזמן נגמר!' : (won ? 'בול פגיעה! תשובה נכונה!' : 'לא נורא, בסיבוב הבא!')}</h2>
+      <p style="color:var(--mut)">הסתכלו על המסך הראשי לראות את החנוכיות נדלקות 🕯️</p>
+    `;
+  } else if (p.mode === 'finale') {
+    box.innerHTML = `
+      <div style="font-size:64px">🏆🕎🏆</div>
+      <h2 style="margin:0;color:var(--gold)">${esc(p.winner || '')} ניצח!</h2>
+      <p style="color:var(--mut)">חג אורים שמח אגף דיגיטל! 💛</p>
+    `;
+  } else {
+    lastPickedChoice = null;
+    box.innerHTML = `
+      <div style="font-size:54px">🪀</div>
+      <h2 style="margin:0;color:var(--gold)">ממתינים לסביבון...</h2>
+      <p style="color:var(--mut)">אתם בקבוצת <b>${SD[playerTeam]}</b>.<br>ברגע שתעלה שאלה או משימת הצבעה על המסך, הכפתורים יופיעו כאן אוטומטית!</p>
+    `;
+  }
+}
+
+window.pickTeam = t => {
+  playerTeam = t;
+  localStorage.setItem('hkPlayerTeam', t);
+  renderPlayerUI();
+};
+
+window.submitVote = (roundId, choice) => {
+  if (!fbDb || !roundId || lastAnsweredRound === roundId) return;
+  lastAnsweredRound = roundId;
+  lastPickedChoice = choice;
+  roomRef.child('votes/' + roundId + '/' + playerId).set({
+    team: playerTeam,
+    choice,
+    at: Date.now()
+  });
+  if (navigator.vibrate) navigator.vibrate(45);
+  renderPlayerUI();
+};
+
+$('#pChangeTeam').onclick = () => {
+  playerTeam = '';
+  localStorage.removeItem('hkPlayerTeam');
+  renderPlayerUI();
+};
+
+function startPlayerListener() {
+  roomRef.child('prompt').on('value', snap => {
+    latestPrompt = snap.val() || { mode: 'waiting' };
+    renderPlayerUI();
+  });
+}
+
+/* ==================== BOOT ==================== */
+if (isPlayer) {
+  document.body.classList.add('player-mode');
+  $('#hostApp').style.display = 'none';
+  $('#playerApp').style.display = 'flex';
+  if (fbConfigStr) initFirebase(fbConfigStr);
+  renderPlayerUI();
+} else {
+  buildM();
+  drawM();
+  showT();
+  rt();
+  if (fbConfigStr) initFirebase(fbConfigStr);
+}
+</script>
+</body>
+</html>
